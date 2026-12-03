@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Marketplace | Cross-App REST Integration</title>
+    <link rel="stylesheet" href="/styles.css">
+    <script src="/app.js" defer></script>
+</head>
+<body>
+    <div class="app-shell">
+        <aside class="sidebar">
+            <a class="brand" href="/">
+                <span class="brand-icon">M</span>
+                <span>Market<span class="brand-light">Place</span></span>
+            </a>
+            <div class="sidebar-label">WORKSPACE</div>
+            <a class="nav-item active" href="#products"><span>▦</span> Our products</a>
+            <a class="nav-item" href="#external-supplier"><span>⇄</span> External supplier</a>
+            <div class="sidebar-bottom">
+                <div class="status-dot"></div>
+                <div>
+                    <strong>Cross-app integration</strong>
+                    <p>Local + partner REST data.</p>
+                </div>
+            </div>
+        </aside>
+
+        <main class="main-content">
+            <header class="topbar">
+                <span class="eyebrow">ONLINE MARKETPLACE DEMO</span>
+                <span class="online-status"><span></span> LOCAL + EXTERNAL</span>
+            </header>
+
+            <section class="hero">
+                <div>
+                    <div class="eyebrow accent">CROSS-APPLICATION REST API</div>
+                    <h1>Our products.<br><span>Partner products.</span></h1>
+                    <p>Manage your own products and view external supplier products retrieved through a REST API.</p>
+                </div>
+                <div class="hero-mark" aria-hidden="true">MP<span>.</span></div>
+            </section>
+
+            <section class="stats">
+                <article class="stat-card">
+                    <span class="stat-label">TOTAL PRODUCTS</span>
+                    <strong id="totalProducts">0</strong>
+                    <span class="stat-note">In local database</span>
+                </article>
+                <article class="stat-card">
+                    <span class="stat-label">CATEGORIES</span>
+                    <strong id="totalCategories">0</strong>
+                    <span class="stat-note">Distinct local categories</span>
+                </article>
+                <article class="stat-card">
+                    <span class="stat-label">AVG PRICE</span>
+                    <strong id="avgPrice">0.00</strong>
+                    <span class="stat-note">Local products average</span>
+                </article>
+            </section>
+
+            <section class="workout-section" id="products">
+                <div class="section-heading">
+                    <div>
+                        <div class="eyebrow">OUR PRODUCTS</div>
+                        <h2>Local product catalog</h2>
+                        <p>CRUD operations on this application's own database.</p>
+                    </div>
+                    <button class="primary-button" id="addButton">＋ Add product</button>
+                </div>
+
+                <div class="toolbar">
+                    <div class="search-box">
+                        <span>⌕</span>
+                        <input id="searchInput" type="search" placeholder="Search products..." aria-label="Search products">
+                    </div>
+                    <span class="result-count" id="resultCount">0 products</span>
+                </div>
+
+                <div id="errorMessage" class="error-message" role="alert" hidden></div>
+
+                <div class="table-wrap">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>PRODUCT</th>
+                                <th>CATEGORY</th>
+                                <th>PRICE</th>
+                                <th>SOURCE</th>
+                                <th>ACTIONS</th>
+                            </tr>
+                        </thead>
+                        <tbody id="productTable">
+                            <tr><td colspan="5" class="empty">Loading products...</td></tr>
+                        </tbody>
+                    </table>
+                </div>
+            </section>
+
+            <section class="workout-section external-section" id="external-supplier">
+                <div class="section-heading">
+                    <div>
+                        <div class="eyebrow">EXTERNAL SUPPLIER</div>
+                        <h2>External supplier products</h2>
+                        <p>Retrieved by our backend from the partner application's REST API.</p>
+                    </div>
+                    <button class="primary-button" id="refreshExternalButton" type="button">Refresh external</button>
+                </div>
+
+                <div id="externalStatus" class="result-count" style="margin-bottom: 16px;">Loading external products...</div>
+
+                <div class="table-wrap">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>PRODUCT</th>
+                                <th>CATEGORY</th>
+                                <th>PRICE</th>
+                                <th>SOURCE</th>
+                            </tr>
+                        </thead>
+                        <tbody id="externalProductTable">
+                            <tr><td colspan="4" class="empty">Loading external products...</td></tr>
+                        </tbody>
+                    </table>
+                </div>
+            </section>
+
+            <footer>MARKETPLACE DEMO <span>·</span> CROSS-APP REST INTEGRATION</footer>
+        </main>
+    </div>
+
+    <dialog id="productDialog">
+        <form id="productForm">
+            <div class="dialog-heading">
+                <div>
+                    <div class="eyebrow accent">PRODUCT DETAILS</div>
+                    <h2 id="dialogTitle">Add product</h2>
+                </div>
+                <button type="button" class="close-button" id="closeDialog" aria-label="Close dialog">×</button>
+            </div>
+
+            <label for="productName">Product name</label>
+            <input id="productName" name="name" type="text" maxlength="120" placeholder="e.g. Wireless Mouse" required>
+
+            <label for="productDescription">Description</label>
+            <input id="productDescription" name="description" type="text" maxlength="500" placeholder="Short description">
+
+            <div class="form-grid">
+                <div>
+                    <label for="productCategory">Category</label>
+                    <input id="productCategory" name="category" type="text" maxlength="80" placeholder="e.g. Electronics">
+                </div>
+                <div>
+                    <label for="productPrice">Price</label>
+                    <input id="productPrice" name="price" type="number" min="0" step="0.01" value="0" required>
+                </div>
+            </div>
+
+            <p id="formError" class="form-error" role="alert" hidden></p>
+
+            <div class="dialog-actions">
+                <button type="button" class="secondary-button" id="cancelButton">Cancel</button>
+                <button type="submit" class="primary-button" id="saveButton">Save product</button>
+            </div>
+        </form>
+    </dialog>
+</body>
+</html>
