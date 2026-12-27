@@ -194,11 +194,9 @@ Environment variables:
 
 ## Screenshots
 
-Add screenshots in `doc/` showing:
-
-- local "Our products" section with data from your own database,
+- local "Our products" section with data from my own database,
 - "External supplier products" section with data retrieved from partner API,
-- optional: external section when partner API is unavailable.
+- external section when partner API is unavailable.
 
 ## Notes
 
