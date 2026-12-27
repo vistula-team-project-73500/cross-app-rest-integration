@@ -41,7 +41,7 @@ public class ProductController {
     public ResponseEntity<Map<String, Object>> getStatistics() {
         Map<String, Object> stats = new LinkedHashMap<>();
         stats.put("totalProducts", repository.count());
-        stats.put("contributorStudentId", "73500");
+        stats.put("contributorStudentId", "72786");
         return ResponseEntity.ok(stats);
     }
 
