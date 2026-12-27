@@ -13,8 +13,7 @@ This project is an online marketplace web application built with Spring Boot. Ea
 
 - My deployed application: [https://marketplace-main-73500.onrender.com/](https://marketplace-main-73500.onrender.com/)
 - Partner deployed application: https://cross-application-rest-api-integration.onrender.com/
-- Partner GitHub repository: (add partner's GitHub repository link)
-
+- Partner GitHub repository: https://github.com/72786-Rudzenia/Cross-Application-REST-API-Integration
 ## Cross-Integration
 
 - Partner API consumed by this app (backend): https://cross-application-rest-api-integration.onrender.com/api/products
