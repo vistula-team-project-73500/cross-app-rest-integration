@@ -20,7 +20,11 @@ public class PartnerApiService {
     public PartnerApiService(
             @Value("${partner.api.base-url:}") String partnerBaseUrl,
             @Value("${partner.api.products-path:/api/products}") String productsPath) {
-        this.partnerBaseUrl = partnerBaseUrl == null ? "" : partnerBaseUrl.trim();
+        String resolvedBaseUrl = partnerBaseUrl == null ? "" : partnerBaseUrl.trim();
+        if (resolvedBaseUrl.isBlank()) {
+            resolvedBaseUrl = "https://cross-application-rest-api-integration.onrender.com";
+        }
+        this.partnerBaseUrl = resolvedBaseUrl;
         this.productsPath = productsPath == null || productsPath.isBlank() ? "/api/products" : productsPath.trim();
 
         SimpleClientHttpRequestFactory requestFactory = new SimpleClientHttpRequestFactory();
